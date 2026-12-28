@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   pointer-events: none;
-  background: radial-gradient(ellipse at 52% 50%, #a17c2612, transparent 66%);
+  background: radial-gradient(ellipse at 52% 50%, #bd0a22, transparent 66%);
 }
 
 .hero-globe {
@@ -19,14 +19,14 @@
 .hero-globe::after {
   content: '';
   position: absolute;
-  border: 1px solid #c8a94a24;
+  border: 1px solid #ff1f3d;
   border-radius: 50%;
   inset: -3.2%;
 }
 
 .hero-globe::after {
   inset: -6.4%;
-  border-color: #c8a94a35 transparent #c8a94a35 transparent;
+  border-color: #ff1f3d transparent #ff1f3d transparent;
   transform: rotate(-28deg);
 }
 
@@ -35,8 +35,8 @@
   inset: 0;
   border-radius: 50%;
   overflow: hidden;
-  box-shadow: 0 0 42px #c8a94a19, 0 0 0 1px #c8a94a63;
-  background: #0e1515 url('../assets/img/hero-globe-still.webp') center / cover;
+  box-shadow: 0 0 42px #ff1f3d, 0 0 0 1px #ff1f3d;
+  background: #130e0f url('../assets/img/hero-globe-still.webp') center / cover;
 }
 
 #hero-canvas {
@@ -70,8 +70,8 @@
   align-items: center;
   justify-items: end;
   overflow: hidden;
-  color: #b78947;
-  mask-image: radial-gradient(ellipse at 68% 42%, #000 12%, transparent 69%);
+  color: #d02e43;
+  mask-image: radial-gradient(ellipse at 68% 42%, #000000 12%, transparent 69%);
 }
 
 .hero-signal pre {

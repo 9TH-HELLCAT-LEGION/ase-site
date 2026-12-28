@@ -100,12 +100,12 @@
         ctx.globalAlpha = visibility * (primary ? .6 * (1 - wave) : .35);
         ctx.beginPath();
         ctx.arc(screenX, screenY, dot + 2 + (primary ? wave * 8 : 0), 0, tau);
-        ctx.strokeStyle = primary ? '#eda35c' : '#c8a94a';
+        ctx.strokeStyle = primary ? '#ff4a62' : '#ff1f3d';
         ctx.stroke();
         ctx.globalAlpha = visibility;
         ctx.beginPath();
         ctx.arc(screenX, screenY, dot, 0, tau);
-        ctx.fillStyle = primary ? '#ed9c56' : '#c8a94a';
+        ctx.fillStyle = primary ? '#ff445d' : '#ff1f3d';
         ctx.fill();
       }
       ctx.globalAlpha = 1;

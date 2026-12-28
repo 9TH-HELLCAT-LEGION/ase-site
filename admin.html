@@ -5,37 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>ASE // ADMIN ACCESS</title>
 <meta name="robots" content="noindex, nofollow" />
-<link rel="icon" href="assets/img/favicon.svg" />
+<link rel="icon" href="assets/img/9th.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/reset.css" />
 <link rel="stylesheet" href="css/main.css" />
 <link rel="stylesheet" href="css/pages.css" />
 <style>
-  body { cursor: auto; background: #0a0c0b; color: #e9e6df; }
+  body { cursor: auto; background: #070607; color: #f2e9ea; }
   .admin-shell { max-width: 1200px; margin: 0 auto; padding: 120px 32px 80px; }
   
   /* ───── LOGIN GATE ───── */
-  .gate { max-width: 420px; margin: 20vh auto 0; padding: 40px; border: 1px solid rgba(233,230,223,.08); background: #111513; text-align: center; }
+  .gate { max-width: 420px; margin: 20vh auto 0; padding: 40px; border: 1px solid rgba(242,233,234,0.08); background: #0e0c0d; text-align: center; }
   .gate h1 { font-family: 'Oswald', sans-serif; font-size: 22px; letter-spacing: .1em; margin-bottom: 24px; }
-  .gate input { width: 100%; padding: 12px; background: #0a0c0b; border: 1px solid rgba(233,230,223,.08); color: #e9e6df; font-family: inherit; margin-bottom: 16px; text-align: center; outline: none; }
-  .gate input:focus { border-color: #c8a94a; }
-  .gate button { width: 100%; padding: 14px; background: #c8a94a; color: #0a0c0b; font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: .28em; font-weight: 600; border: none; cursor: pointer; transition: all .3s; }
-  .gate button:hover { background: #d8b959; }
+  .gate input { width: 100%; padding: 12px; background: #070607; border: 1px solid rgba(242,233,234,0.08); color: #f2e9ea; font-family: inherit; margin-bottom: 16px; text-align: center; outline: none; }
+  .gate input:focus { border-color: #ff1f3d; }
+  .gate button { width: 100%; padding: 14px; background: #ff1f3d; color: #070607; font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: .28em; font-weight: 600; border: none; cursor: pointer; transition: all .3s; }
+  .gate button:hover { background: #f53c55; }
   .gate .error { color: #ed4245; font-size: 11px; margin-top: 16px; min-height: 16px; letter-spacing: .1em; } 
   
   /* ───── TABS ───── */
   .admin-tabs {
-    display: flex; gap: 24px; border-bottom: 1px solid rgba(233,230,223,.08);
+    display: flex; gap: 24px; border-bottom: 1px solid rgba(242,233,234,0.08);
     margin-bottom: 40px; padding-bottom: 16px;
   }
   .admin-tab {
     font-family: 'Oswald', sans-serif; font-size: 14px; font-weight: 600;
-    letter-spacing: .1em; color: #8b8f88; cursor: pointer;
+    letter-spacing: .1em; color: #a18c8f; cursor: pointer;
     transition: color .2s; position: relative; padding-bottom: 16px; margin-bottom: -17px;
   }
-  .admin-tab:hover { color: #e9e6df; }
-  .admin-tab.active { color: #c8a94a; border-bottom: 2px solid #c8a94a; }
+  .admin-tab:hover { color: #f2e9ea; }
+  .admin-tab.active { color: #ff1f3d; border-bottom: 2px solid #ff1f3d; }
   
   /* ───── VIEWS ───── */
   .admin-view { display: none; animation: fadeIn .3s ease; }
@@ -43,29 +43,29 @@
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   
   /* ───── RECRUITMENT (OLD ADMIN.CSS) ───── */
-  .admin-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 40px; border-bottom: 1px solid rgba(233,230,223,.08); padding-bottom: 20px; }
+  .admin-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 40px; border-bottom: 1px solid rgba(242,233,234,0.08); padding-bottom: 20px; }
   .admin-head h1 { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 32px; letter-spacing: .06em; }
-  .admin-head .meta { font-size: 11px; letter-spacing: .25em; color: #8b8f88; }
+  .admin-head .meta { font-size: 11px; letter-spacing: .25em; color: #a18c8f; }
   .queue { display: grid; gap: 16px; margin-bottom: 60px; }
-  .card { border: 1px solid rgba(233,230,223,.08); background: #111513; padding: 26px 28px; }
-  .card.pending { border-left: 3px solid #c8a94a; }
-  .card.approved { border-left: 3px solid #3ba55d; opacity: .7; }
+  .card { border: 1px solid rgba(242,233,234,0.08); background: #0e0c0d; padding: 26px 28px; }
+  .card.pending { border-left: 3px solid #ff1f3d; }
+  .card.approved { border-left: 3px solid #f2e9ea; opacity: .7; }
   .card.denied { border-left: 3px solid #ed4245; opacity: .7; }
   .card-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; gap: 24px; }
   .card-head h3 { font-family: 'Oswald', sans-serif; font-size: 20px; letter-spacing: .06em; }
-  .card-head .id { font-size: 10px; letter-spacing: .2em; color: #8b8f88; margin-top: 4px; }
+  .card-head .id { font-size: 10px; letter-spacing: .2em; color: #a18c8f; margin-top: 4px; }
   .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px 24px; font-size: 13px; margin-bottom: 18px; }
-  .card-grid .k { font-size: 10px; letter-spacing: .25em; color: #8b8f88; display: block; margin-bottom: 3px; }
-  .card-grid .v { color: #e9e6df; }
-  .card-why { font-size: 13px; color: #8b8f88; border-top: 1px solid rgba(233,230,223,.08); padding-top: 16px; margin-top: 16px; white-space: pre-wrap; }
+  .card-grid .k { font-size: 10px; letter-spacing: .25em; color: #a18c8f; display: block; margin-bottom: 3px; }
+  .card-grid .v { color: #f2e9ea; }
+  .card-why { font-size: 13px; color: #a18c8f; border-top: 1px solid rgba(242,233,234,0.08); padding-top: 16px; margin-top: 16px; white-space: pre-wrap; }
   .card-actions { display: flex; gap: 10px; margin-top: 20px; }
-  .card-actions button { padding: 10px 22px; font-size: 11px; letter-spacing: .2em; border: 1px solid rgba(233,230,223,.08); background: none; color: #e9e6df; transition: all .25s; cursor: pointer; }
-  .card-actions .approve:hover { border-color: #3ba55d; color: #3ba55d; }
+  .card-actions button { padding: 10px 22px; font-size: 11px; letter-spacing: .2em; border: 1px solid rgba(242,233,234,0.08); background: none; color: #f2e9ea; transition: all .25s; cursor: pointer; }
+  .card-actions .approve:hover { border-color: #f2e9ea; color: #f2e9ea; }
   .card-actions .deny:hover { border-color: #ed4245; color: #ed4245; }
-  .section-title { font-family: 'Oswald', sans-serif; font-size: 14px; letter-spacing: .3em; color: #8b8f88; margin-bottom: 20px; }
-  .empty { color: #8b8f88; font-size: 13px; padding: 24px 0; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; font-size: 11px; letter-spacing: .28em; font-weight: 600; border: 1px solid #c8a94a; background: #c8a94a; color: #0a0c0b; transition: all .35s; }
-  .btn:hover { background: transparent; color: #c8a94a; }
+  .section-title { font-family: 'Oswald', sans-serif; font-size: 14px; letter-spacing: .3em; color: #a18c8f; margin-bottom: 20px; }
+  .empty { color: #a18c8f; font-size: 13px; padding: 24px 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; font-size: 11px; letter-spacing: .28em; font-weight: 600; border: 1px solid #ff1f3d; background: #ff1f3d; color: #070607; transition: all .35s; }
+  .btn:hover { background: transparent; color: #ff1f3d; }
   .btn:disabled { opacity: .4; pointer-events: none; }
 </style>
 </head>
@@ -85,7 +85,7 @@
   
   <div class="admin-head">
     <h1>COMMAND CENTER</h1>
-    <div class="meta"><span id="recruiter-label">—</span> · <a href="#" id="logout" style="color:#c8a94a; text-decoration: none;">LOGOUT</a></div>
+    <div class="meta"><span id="recruiter-label">—</span> · <a href="#" id="logout" style="color:#ff1f3d; text-decoration: none;">LOGOUT</a></div>
   </div>
 
   <div class="admin-tabs">
@@ -104,12 +104,12 @@
 
   <!-- VIEW: DOSSIERS (IFRAME) -->
   <div class="admin-view" id="view-dossiers" style="height: 80vh;">
-    <iframe src="dossier.html" width="100%" height="100%" frameborder="0" style="border: 1px solid rgba(233,230,223,.08); border-radius: 4px; background: #0a0c0b;"></iframe>
+    <iframe src="dossier.html" width="100%" height="100%" frameborder="0" style="border: 1px solid rgba(242,233,234,0.08); border-radius: 4px; background: #070607;"></iframe>
   </div>
 
   <!-- VIEW: OPERATOR GENERATOR (IFRAME) -->
   <div class="admin-view" id="view-operator" style="height: 80vh;">
-    <iframe src="operator.html" width="100%" height="100%" frameborder="0" style="border: 1px solid rgba(233,230,223,.08); border-radius: 4px; background: #0a0c0b;"></iframe>
+    <iframe src="operator.html" width="100%" height="100%" frameborder="0" style="border: 1px solid rgba(242,233,234,0.08); border-radius: 4px; background: #070607;"></iframe>
   </div>
 
 </div>
@@ -189,7 +189,7 @@ document.querySelectorAll('.admin-tab').forEach(tab => {
           <div><span class="k">ROLE</span><span class="v">${esc(d.role)}</span></div>
           <div><span class="k">AVAILABILITY</span><span class="v">${esc(d.availability)}</span></div>
         </div>
-        <div class="card-why"><strong style="color:#e9e6df">WHY ASE?</strong><br>${esc(d.why)}</div>
+        <div class="card-why"><strong style="color:#f2e9ea">WHY ASE?</strong><br>${esc(d.why)}</div>
         ${pendingView ? `
           <div class="card-actions">
             <button class="approve" data-act="approve" data-id="${esc(rec.id)}">APPROVE</button>

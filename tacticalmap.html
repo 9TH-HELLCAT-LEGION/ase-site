@@ -7,12 +7,12 @@
 <style>
   /* ───── RESET & VARIABLES ───── */
   :root {
-    --bg: #0a0c0b;
-    --bg-2: #111513;
-    --ink: #e9e6df;
-    --muted: #8b8f88;
-    --accent: #c8a94a;
-    --line: rgba(233,230,223,.08);
+    --bg: #070607;
+    --bg-2: #0e0c0d;
+    --ink: #f2e9ea;
+    --muted: #a18c8f;
+    --accent: #ff1f3d;
+    --line: rgba(242,233,234,0.08);
     --font-head: 'Oswald', 'Impact', sans-serif;
     --font-body: 'Inter', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', 'Courier New', monospace;
@@ -33,13 +33,13 @@
     transform: translate(-50%, -50%); will-change: transform; 
     mix-blend-mode: difference;
   }
-  .cursor-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; }
+  .cursor-dot { width: 6px; height: 6px; background: #ffffff; border-radius: 50%; }
   .cursor-ring {
-    width: 38px; height: 38px; border: 1px solid #fff; border-radius: 50%;
+    width: 38px; height: 38px; border: 1px solid #ffffff; border-radius: 50%;
     transition: width .25s ease, height .25s ease, border-color .25s ease, background .25s ease;
   }
-  .cursor-ring.hover { width: 62px; height: 62px; border-color: #c8a94a; background: rgba(200,169,74,.08); }
-  .cursor-ring.click { width: 26px; height: 26px; background: rgba(200,169,74,.25); }
+  .cursor-ring.hover { width: 62px; height: 62px; border-color: #ff1f3d; background: rgba(255,31,61,0.08); }
+  .cursor-ring.click { width: 26px; height: 26px; background: rgba(255,31,61,0.25); }
   @media (pointer: coarse) {
     .cursor-dot, .cursor-ring { display: none; }
     body, a, button, * { cursor: auto !important; }
@@ -66,17 +66,17 @@
   /* ───── SYNC STATUS BAR ───── */
   .sync-bar {
     display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px;
-    background: rgba(200,169,74,.1); border: 1px solid var(--accent); padding: 6px 12px; border-radius: 4px;
+    background: rgba(255,31,61,0.1); border: 1px solid var(--accent); padding: 6px 12px; border-radius: 4px;
     color: var(--accent);
   }
-  .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: #3ba55d; box-shadow: 0 0 6px #3ba55d; animation: pulse 2s infinite; }
+  .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: #f2e9ea; box-shadow: 0 0 6px #f2e9ea; animation: pulse 2s infinite; }
   .sync-dot.offline { background: #ed4245; box-shadow: none; animation: none; }
   @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
 
   /* ───── SHARE MODAL ───── */
   .share-modal {
     display: none; position: fixed; inset: 0; z-index: 99999;
-    background: rgba(10,12,11,.95);
+    background: rgba(7,6,7,0.95);
     align-items: center; justify-content: center;
   }
   .share-modal.open { display: flex; }
@@ -103,12 +103,12 @@
   .sync-pane.active { display: block; }
 
   /* ───── MAP CANVAS ───── */
-  .map-container { flex: 1; position: relative; overflow: hidden; background: #000; cursor: crosshair; }
+  .map-container { flex: 1; position: relative; overflow: hidden; background: #000000; cursor: crosshair; }
   canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
   
   /* ───── HUD PANELS ───── */
   .hud-panel {
-    position: absolute; background: rgba(10,12,11,.85); border: 1px solid var(--line);
+    position: absolute; background: rgba(7,6,7,0.85); border: 1px solid var(--line);
     padding: 16px; border-radius: 4px; pointer-events: none;
   }
   .hud-panel h4 { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: .15em; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 4px; }
@@ -287,8 +287,8 @@ function updateSyncStatus(status, text) {
     dot.classList.remove('offline');
     label.textContent = text;
     btn.textContent = status === 'host' ? 'ROOM: ' + text : 'CONNECTED';
-    btn.style.borderColor = '#3ba55d';
-    btn.style.color = '#3ba55d';
+    btn.style.borderColor = '#f2e9ea';
+    btn.style.color = '#f2e9ea';
   } else {
     dot.classList.add('offline');
     label.textContent = text;
@@ -434,12 +434,12 @@ const fileInput = document.getElementById('map-upload');
 const typeSelect = document.getElementById('marker-type');
 
 const styles = {
-  origin:   { color: '#3ba55d', label: 'OP' },
+  origin:   { color: '#f2e9ea', label: 'OP' },
   target:   { color: '#ed4245', label: 'TGT' },
-  rally:    { color: '#c8a94a', label: 'RLY' },
-  objective:{ color: '#c8a94a', label: 'OBJ' },
-  support:  { color: '#5865f2', label: 'SUP' },
-  hazard:   { color: '#f59e0b', label: 'HAZ' }
+  rally:    { color: '#ff1f3d', label: 'RLY' },
+  objective:{ color: '#ff1f3d', label: 'OBJ' },
+  support:  { color: '#ff4b63', label: 'SUP' },
+  hazard:   { color: '#ff0123', label: 'HAZ' }
 };
 
 function resize() {
@@ -479,9 +479,9 @@ function redraw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   
   if (!mapLoaded) {
-    ctx.fillStyle = '#111513';
+    ctx.fillStyle = '#0e0c0d';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#8b8f88';
+    ctx.fillStyle = '#a18c8f';
     ctx.font = '20px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('NO MAP LOADED', canvas.width / 2, canvas.height / 2);
@@ -529,11 +529,11 @@ function redraw() {
     
     ctx.fillStyle = style.color;
     ctx.fill();
-    ctx.strokeStyle = '#0a0c0b';
+    ctx.strokeStyle = '#070607';
     ctx.lineWidth = 1.5 / scale;
     ctx.stroke();
     
-    ctx.fillStyle = '#0a0c0b';
+    ctx.fillStyle = '#070607';
     ctx.font = `bold ${10 / scale}px monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';

@@ -7,12 +7,12 @@
 <style>
   /* ───── RESET & VARIABLES ───── */
   :root {
-    --bg: #0a0c0b;
-    --bg-2: #111513;
-    --ink: #e9e6df;
-    --muted: #8b8f88;
-    --accent: #c8a94a;
-    --line: rgba(233,230,223,.08);
+    --bg: #070607;
+    --bg-2: #0e0c0d;
+    --ink: #f2e9ea;
+    --muted: #a18c8f;
+    --accent: #ff1f3d;
+    --line: rgba(242,233,234,0.08);
     --font-head: 'Oswald', 'Impact', sans-serif;
     --font-body: 'Inter', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', 'Courier New', monospace;
@@ -31,13 +31,13 @@
     position: fixed; top: 0; left: 0; pointer-events: none; z-index: 2147483647 !important;
     transform: translate(-50%, -50%); will-change: transform; mix-blend-mode: difference;
   }
-  .cursor-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; }
+  .cursor-dot { width: 6px; height: 6px; background: #ffffff; border-radius: 50%; }
   .cursor-ring {
-    width: 38px; height: 38px; border: 1px solid #fff; border-radius: 50%;
+    width: 38px; height: 38px; border: 1px solid #ffffff; border-radius: 50%;
     transition: width .25s ease, height .25s ease, border-color .25s ease, background .25s ease;
   }
-  .cursor-ring.hover { width: 62px; height: 62px; border-color: #c8a94a; background: rgba(200,169,74,.08); }
-  .cursor-ring.click { width: 26px; height: 26px; background: rgba(200,169,74,.25); }
+  .cursor-ring.hover { width: 62px; height: 62px; border-color: #ff1f3d; background: rgba(255,31,61,0.08); }
+  .cursor-ring.click { width: 26px; height: 26px; background: rgba(255,31,61,0.25); }
   @media (pointer: coarse) {
     .cursor-dot, .cursor-ring { display: none; }
     body, a, button, * { cursor: auto !important; }
@@ -50,7 +50,7 @@
     display: flex; flex-direction: column; flex-shrink: 0;
   }
   .sidebar-brand { padding: 24px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 16px; }
-  .sidebar-brand svg { width: 50px; height: 50px; filter: drop-shadow(0 0 10px rgba(200,169,74,0.15)); }
+  .sidebar-brand svg, .sidebar-brand img { width: 50px; height: 50px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(255,31,61,0.15)); }
   .sidebar-brand .logo { font-family: var(--font-head); font-size: 22px; font-weight: 700; letter-spacing: .1em; color: var(--accent); line-height: 1; }
   .sidebar-brand .sub { font-family: var(--font-mono); font-size: 9px; color: var(--muted); letter-spacing: .2em; margin-top: 4px; text-transform: uppercase; }
   
@@ -62,13 +62,13 @@
     color: var(--muted); border: none; background: none; text-align: left; transition: all .2s;
     letter-spacing: .05em; width: 100%;
   }
-  .nav-item:hover { background: rgba(233,230,223,.03); color: var(--ink); }
-  .nav-item.active { background: rgba(200,169,74,.1); color: var(--accent); border-left: 2px solid var(--accent); }
+  .nav-item:hover { background: rgba(242,233,234,0.03); color: var(--ink); }
+  .nav-item.active { background: rgba(255,31,61,0.1); color: var(--accent); border-left: 2px solid var(--accent); }
   .nav-item .icon { width: 16px; height: 16px; opacity: 0.7; }
   .nav-item.active .icon { opacity: 1; }
 
   .sidebar-footer { padding: 16px 24px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 10px; color: var(--muted); display: flex; align-items: center; gap: 8px; letter-spacing: .1em; }
-  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #3ba55d; box-shadow: 0 0 6px #3ba55d; animation: pulse 2s infinite; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #f2e9ea; box-shadow: 0 0 6px #f2e9ea; animation: pulse 2s infinite; }
   @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
 
   /* ───── MAIN CONTENT ───── */
@@ -85,7 +85,7 @@
 
   /* ───── VIEW: SOP ───── */
   .sop-gate-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; }
-  .sop-gate { background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 40px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .sop-gate { background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 40px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
   .sop-gate h2 { font-family: var(--font-head); font-size: 24px; color: var(--accent); margin-bottom: 12px; letter-spacing: .1em; text-transform: uppercase; }
   .sop-gate p { font-size: 13px; color: var(--muted); margin-bottom: 24px; line-height: 1.5; }
   .sop-gate input { width: 100%; background: var(--bg); border: 1px solid var(--line); color: var(--ink); padding: 14px; font-family: var(--font-mono); font-size: 18px; letter-spacing: 4px; text-align: center; border-radius: 2px; margin-bottom: 16px; }
@@ -142,16 +142,16 @@
 
   .checklist { display: grid; gap: 8px; }
   .check-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 2px; cursor: pointer; transition: all .2s; }
-  .check-item:hover { border-color: rgba(200,169,74,.3); }
-  .check-item.checked { background: rgba(59,165,93,0.1); border-color: #3ba55d; }
+  .check-item:hover { border-color: rgba(255,31,61,0.3); }
+  .check-item.checked { background: rgba(242,233,234,0.1); border-color: #f2e9ea; }
   .check-item.invalid { border-color: #ed4245; }
   .check-box { width: 18px; height: 18px; border: 1px solid var(--muted); border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--bg); flex-shrink: 0; }
-  .check-item.checked .check-box { background: #3ba55d; border-color: #3ba55d; color: #fff; }
+  .check-item.checked .check-box { background: #f2e9ea; border-color: #f2e9ea; color: #ffffff; }
   .check-text { font-size: 14px; color: var(--ink); flex: 1; }
   .check-item.checked .check-text { color: var(--muted); text-decoration: line-through; }
 
   .readiness-status { padding: 16px; background: var(--bg); border: 1px dashed var(--line); border-radius: 4px; text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: .1em; margin-top: 16px; }
-  .readiness-status.ready { border-color: #3ba55d; color: #3ba55d; background: rgba(59,165,93,0.05); }
+  .readiness-status.ready { border-color: #f2e9ea; color: #f2e9ea; background: rgba(242,233,234,0.05); }
   .readiness-status.error { border-color: #ed4245; color: #ed4245; background: rgba(237,66,69,0.05); }
 
   /* ───── VIEW: TACTICAL MAP ───── */
@@ -161,14 +161,14 @@
   .btn-tool, select { background: var(--bg); border: 1px solid var(--line); color: var(--ink); padding: 8px 16px; font-family: var(--font-head); font-size: 11px; letter-spacing: .1em; transition: all .2s; outline: none; border-radius: 2px; }
   .btn-tool:hover, .btn-tool.active, select:hover, select:focus { border-color: var(--accent); color: var(--accent); }
   
-  .sync-bar { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; background: rgba(200,169,74,.1); border: 1px solid var(--accent); padding: 6px 12px; border-radius: 4px; color: var(--accent); }
-  .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: #3ba55d; box-shadow: 0 0 6px #3ba55d; animation: pulse 2s infinite; }
+  .sync-bar { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; background: rgba(255,31,61,0.1); border: 1px solid var(--accent); padding: 6px 12px; border-radius: 4px; color: var(--accent); }
+  .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: #f2e9ea; box-shadow: 0 0 6px #f2e9ea; animation: pulse 2s infinite; }
   .sync-dot.offline { background: #ed4245; box-shadow: none; animation: none; }
 
-  .map-container { flex: 1; position: relative; overflow: hidden; background: #000; cursor: crosshair; }
+  .map-container { flex: 1; position: relative; overflow: hidden; background: #000000; cursor: crosshair; }
   canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
   
-  .hud-panel { position: absolute; background: rgba(10,12,11,.85); border: 1px solid var(--line); padding: 16px; border-radius: 4px; pointer-events: none; }
+  .hud-panel { position: absolute; background: rgba(7,6,7,0.85); border: 1px solid var(--line); padding: 16px; border-radius: 4px; pointer-events: none; }
   .hud-panel h4 { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: .15em; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 4px; }
   .coords-panel { bottom: 24px; left: 24px; min-width: 200px; }
   .hud-row { display: flex; justify-content: space-between; margin-bottom: 4px; font-family: var(--font-mono); font-size: 13px; }
@@ -188,7 +188,7 @@
   .empty-markers { font-size: 12px; color: var(--muted); text-align: center; padding: 20px; }
 
   /* ───── MODALS ───── */
-  .share-modal { display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(10,12,11,.95); align-items: center; justify-content: center; }
+  .share-modal { display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(7,6,7,0.95); align-items: center; justify-content: center; }
   .share-modal.open { display: flex; }
   .share-box { background: var(--bg-2); border: 1px solid var(--accent); padding: 32px; border-radius: 4px; width: 100%; max-width: 400px; text-align: center; position: relative; }
   .close-modal { position: absolute; top: 16px; right: 16px; color: var(--muted); font-size: 20px; cursor: pointer; background: none; border: none; }
@@ -237,18 +237,7 @@
 <!-- ───── SIDEBAR ───── -->
 <aside class="sidebar">
   <div class="sidebar-brand">
-    <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0%" stop-color="#151a18"/><stop offset="100%" stop-color="#0a0c0b"/></radialGradient>
-        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e9e6df"/><stop offset="55%" stop-color="#cfcbc2"/><stop offset="100%" stop-color="#9b9890"/></linearGradient>
-      </defs>
-      <circle cx="256" cy="256" r="248" fill="url(#bg)" stroke="#3a3d3a" stroke-width="4"/>
-      <circle cx="256" cy="256" r="216" fill="none" stroke="#2a2d2a" stroke-width="2"/>
-      <path d="M256 96 L400 384 L344 384 L256 200 L168 384 L112 384 Z" fill="url(#metal)"/>
-      <path d="M256 200 L320 320 L192 320 Z" fill="url(#bg)"/>
-      <path d="M256 140 L296 244 L272 244 L272 372 L240 372 L240 244 L216 244 Z" fill="url(#metal)"/>
-      <path d="M320 208 L400 208 L400 240 L352 240 L352 264 L392 264 L392 296 L352 296 L352 320 L400 320 L400 352 L320 352 Z" fill="url(#metal)"/>
-    </svg>
+    <img src="assets/img/9th.png" alt="9th Hellcats Legion emblem">
     <div>
       <div class="logo">ASE</div>
       <div class="sub">Public Ops</div>
@@ -631,8 +620,8 @@ async function sendToDiscord() {
     if (!res.ok) throw new Error(`Discord rejected: ${res.status}`);
 
     btn.textContent = 'TRANSMITTED ✓';
-    btn.style.background = '#3ba55d';
-    btn.style.borderColor = '#3ba55d';
+    btn.style.background = '#f2e9ea';
+    btn.style.borderColor = '#f2e9ea';
     
     setTimeout(() => {
       btn.textContent = 'TRANSMIT TO COMMAND';
@@ -704,12 +693,12 @@ const fileInput = document.getElementById('map-upload');
 const typeSelect = document.getElementById('marker-type');
 
 const styles = {
-  origin:   { color: '#3ba55d', label: 'OP' },
+  origin:   { color: '#f2e9ea', label: 'OP' },
   target:   { color: '#ed4245', label: 'TGT' },
-  rally:    { color: '#c8a94a', label: 'RLY' },
-  objective:{ color: '#c8a94a', label: 'OBJ' },
-  support:  { color: '#5865f2', label: 'SUP' },
-  hazard:   { color: '#f59e0b', label: 'HAZ' }
+  rally:    { color: '#ff1f3d', label: 'RLY' },
+  objective:{ color: '#ff1f3d', label: 'OBJ' },
+  support:  { color: '#ff4b63', label: 'SUP' },
+  hazard:   { color: '#ff0123', label: 'HAZ' }
 };
 
 function resizeCanvas() {
@@ -751,9 +740,9 @@ function redraw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   
   if (!mapLoaded) {
-    ctx.fillStyle = '#111513';
+    ctx.fillStyle = '#0e0c0d';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#8b8f88';
+    ctx.fillStyle = '#a18c8f';
     ctx.font = '20px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('NO MAP LOADED', canvas.width / 2, canvas.height / 2);
@@ -795,11 +784,11 @@ function redraw() {
     
     ctx.fillStyle = style.color;
     ctx.fill();
-    ctx.strokeStyle = '#0a0c0b';
+    ctx.strokeStyle = '#070607';
     ctx.lineWidth = 1.5 / scale;
     ctx.stroke();
     
-    ctx.fillStyle = '#0a0c0b';
+    ctx.fillStyle = '#070607';
     ctx.font = `bold ${10 / scale}px monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -985,8 +974,8 @@ function updateSyncStatus(status, text) {
     dot.classList.remove('offline');
     label.textContent = text;
     btn.textContent = status === 'host' ? 'ROOM: ' + text : 'CONNECTED';
-    btn.style.borderColor = '#3ba55d';
-    btn.style.color = '#3ba55d';
+    btn.style.borderColor = '#f2e9ea';
+    btn.style.color = '#f2e9ea';
   } else {
     dot.classList.add('offline');
     label.textContent = text;

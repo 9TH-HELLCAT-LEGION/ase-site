@@ -7,12 +7,12 @@
 <style>
   /* ───── RESET & VARIABLES ───── */
   :root {
-    --bg: #0a0c0b;
-    --bg-2: #111513;
-    --ink: #e9e6df;
-    --muted: #8b8f88;
-    --accent: #c8a94a;
-    --line: rgba(233,230,223,.08);
+    --bg: #070607;
+    --bg-2: #0e0c0d;
+    --ink: #f2e9ea;
+    --muted: #a18c8f;
+    --accent: #ff1f3d;
+    --line: rgba(242,233,234,0.08);
     --font-head: 'Oswald', 'Impact', sans-serif;
     --font-body: 'Inter', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', 'Courier New', monospace;
@@ -30,16 +30,16 @@
     width: 100%; max-width: 900px;
     background: var(--bg-2); border: 1px solid var(--line);
     border-radius: 8px; overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,.5);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
   }
 
   .desk-header {
     padding: 24px; border-bottom: 1px solid var(--line);
-    background: #0c100e; display: flex; align-items: center; gap: 24px;
+    background: #0f0c0c; display: flex; align-items: center; gap: 24px;
   }
   .desk-crest {
-    width: 80px; height: 80px; flex-shrink: 0;
-    filter: drop-shadow(0 0 10px rgba(200,169,74,0.15));
+    width: 80px; height: 80px; flex-shrink: 0; object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(255,31,61,0.15));
   }
   .desk-header-text h1 {
     font-family: var(--font-head); font-size: 24px; font-weight: 600; letter-spacing: .1em; color: var(--accent);
@@ -48,7 +48,7 @@
   .desk-header-text p { font-size: 13px; color: var(--muted); }
 
   /* ───── TABS ───── */
-  .desk-tabs { display: flex; gap: 24px; padding: 0 24px; border-bottom: 1px solid var(--line); background: #0c100e; flex-shrink: 0; }
+  .desk-tabs { display: flex; gap: 24px; padding: 0 24px; border-bottom: 1px solid var(--line); background: #0f0c0c; flex-shrink: 0; }
   .desk-tab { padding: 16px 0; font-family: var(--font-head); font-size: 13px; font-weight: 600; letter-spacing: .1em; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all .2s; white-space: nowrap; }
   .desk-tab:hover { color: var(--ink); }
   .desk-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
@@ -79,7 +79,7 @@
 
   .builder-footer {
     padding: 24px 32px; border-top: 1px solid var(--line);
-    background: #0c100e; display: flex; gap: 16px; justify-content: flex-end;
+    background: #0f0c0c; display: flex; gap: 16px; justify-content: flex-end;
   }
   .builder-footer button {
     padding: 14px 28px; font-family: var(--font-head); font-size: 13px; font-weight: 600;
@@ -114,14 +114,14 @@
     transition: all .2s;
   }
   .check-item:hover { border-color: var(--accent-dim); }
-  .check-item.checked { background: rgba(59,165,93,0.1); border-color: #3ba55d; }
+  .check-item.checked { background: rgba(242,233,234,0.1); border-color: #f2e9ea; }
   .check-item.invalid { border-color: #ed4245; }
   .check-box {
     width: 18px; height: 18px; border: 1px solid var(--muted); border-radius: 2px;
     display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--bg);
     flex-shrink: 0;
   }
-  .check-item.checked .check-box { background: #3ba55d; border-color: #3ba55d; color: #fff; }
+  .check-item.checked .check-box { background: #f2e9ea; border-color: #f2e9ea; color: #ffffff; }
   .check-text { font-size: 14px; color: var(--ink); flex: 1; }
   .check-item.checked .check-text { color: var(--muted); text-decoration: line-through; }
 
@@ -130,7 +130,7 @@
     text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: .1em;
     margin-top: 16px;
   }
-  .readiness-status.ready { border-color: #3ba55d; color: #3ba55d; background: rgba(59,165,93,0.05); }
+  .readiness-status.ready { border-color: #f2e9ea; color: #f2e9ea; background: rgba(242,233,234,0.05); }
   .readiness-status.error { border-color: #ed4245; color: #ed4245; background: rgba(237,66,69,0.05); }
 
   /* ───── CUSTOM CURSOR ───── */
@@ -139,13 +139,13 @@
     position: fixed; top: 0; left: 0; pointer-events: none; z-index: 10000;
     transform: translate(-50%, -50%); will-change: transform; mix-blend-mode: difference;
   }
-  .cursor-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; }
+  .cursor-dot { width: 6px; height: 6px; background: #ffffff; border-radius: 50%; }
   .cursor-ring {
-    width: 38px; height: 38px; border: 1px solid #fff; border-radius: 50%;
+    width: 38px; height: 38px; border: 1px solid #ffffff; border-radius: 50%;
     transition: width .25s ease, height .25s ease, border-color .25s ease, background .25s ease;
   }
-  .cursor-ring.hover { width: 62px; height: 62px; border-color: #c8a94a; background: rgba(200,169,74,.08); }
-  .cursor-ring.click { width: 26px; height: 26px; background: rgba(200,169,74,.25); }
+  .cursor-ring.hover { width: 62px; height: 62px; border-color: #ff1f3d; background: rgba(255,31,61,0.08); }
+  .cursor-ring.click { width: 26px; height: 26px; background: rgba(255,31,61,0.25); }
   @media (pointer: coarse) {
     .cursor-dot, .cursor-ring { display: none; }
     body, a, button, * { cursor: auto !important; }
@@ -161,70 +161,7 @@
 <div class="desk-wrap">
   <div class="desk-header">
     <!-- ASE Crest SVG -->
-    <svg class="desk-crest" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="bg" cx="50%" cy="45%" r="70%">
-          <stop offset="0%" stop-color="#151a18"/>
-          <stop offset="100%" stop-color="#0a0c0b"/>
-        </radialGradient>
-        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#e9e6df"/>
-          <stop offset="55%" stop-color="#cfcbc2"/>
-          <stop offset="100%" stop-color="#9b9890"/>
-        </linearGradient>
-        <filter id="grain" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/>
-          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .12 0"/>
-          <feComposite in2="SourceGraphic" operator="over"/>
-        </filter>
-      </defs>
-
-      <!-- Outer Ring -->
-      <circle cx="256" cy="256" r="248" fill="url(#bg)" stroke="#3a3d3a" stroke-width="4"/>
-      <circle cx="256" cy="256" r="216" fill="none" stroke="#2a2d2a" stroke-width="2"/>
-
-      <!-- Topo Lines -->
-      <g stroke="#3a3d3a" stroke-width="2" fill="none" opacity="0.3">
-        <path d="M60 210 Q140 180 200 220 T360 240 T470 210"/>
-        <path d="M50 260 Q150 240 240 280 T400 290 T480 260"/>
-        <path d="M70 320 Q160 300 250 330 T420 340"/>
-        <path d="M90 380 Q180 360 260 380 T430 390"/>
-      </g>
-
-      <!-- Big Chevron / A Frame -->
-      <g filter="url(#grain)">
-        <path d="M256 96 L400 384 L344 384 L256 200 L168 384 L112 384 Z" fill="url(#metal)"/>
-        <path d="M256 200 L320 320 L192 320 Z" fill="url(#bg)"/>
-      </g>
-
-      <!-- Central Arrow -->
-      <g filter="url(#grain)">
-        <path d="M256 140 L296 244 L272 244 L272 372 L240 372 L240 244 L216 244 Z" fill="url(#metal)"/>
-      </g>
-
-      <!-- E Block -->
-      <g filter="url(#grain)">
-        <path d="M320 208 L400 208 L400 240 L352 240 L352 264 L392 264 L392 296 L352 296 L352 320 L400 320 L400 352 L320 352 Z" fill="url(#metal)"/>
-      </g>
-
-      <!-- Stars -->
-      <g fill="#e9e6df">
-        <path d="M96 256 l6 -10 6 10 -6 3 z"/>
-        <path d="M410 256 l6 -10 6 10 -6 3 z"/>
-      </g>
-
-      <!-- Arced Text -->
-      <defs>
-        <path id="arc-top" d="M60 256 A196 196 0 0 1 452 256"/>
-        <path id="arc-bottom" d="M60 256 A196 196 0 0 0 452 256"/>
-      </defs>
-      <text font-family="'Oswald',sans-serif" font-weight="700" font-size="28" letter-spacing="6" fill="#e9e6df">
-        <textPath href="#arc-top" startOffset="50%" text-anchor="middle">ALPHA SECURITY ELEMENT</textPath>
-      </text>
-      <text font-family="'Oswald',sans-serif" font-weight="600" font-size="14" letter-spacing="4" fill="#8b8f88">
-        <textPath href="#arc-bottom" startOffset="50%" text-anchor="middle">ARMED SECURITY | PSD UNIT | S.A.G. SERVICES</textPath>
-      </text>
-    </svg>
+    <img class="desk-crest" src="assets/img/9th.png" alt="9th Hellcats Legion emblem" />
 
     <div class="desk-header-text">
       <h1>OPERATIONS DESK</h1>
@@ -558,8 +495,8 @@ async function sendToDiscord() {
     }
 
     btn.textContent = 'TRANSMITTED ✓';
-    btn.style.background = '#3ba55d';
-    btn.style.borderColor = '#3ba55d';
+    btn.style.background = '#f2e9ea';
+    btn.style.borderColor = '#f2e9ea';
     
     setTimeout(() => {
       btn.textContent = 'TRANSMIT TO COMMAND';
