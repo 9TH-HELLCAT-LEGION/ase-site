@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ASE // COMMAND PORTAL</title>
+<title>9TH // COMMAND PORTAL</title>
 <style>
   /* ───── RESET & VARIABLES ───── */
   :root {
@@ -360,7 +360,7 @@
     </div>
     <div id="pane-join" class="sync-pane">
       <p>Enter the exact Room ID from your squad leader.</p>
-      <input type="text" id="join-code-input" placeholder="ASE-ROOM-XXXX" style="text-transform: uppercase;">
+      <input type="text" id="join-code-input" placeholder="9TH-ROOM-XXXX" style="text-transform: uppercase;">
       <button class="btn-tool" style="width: 100%; background: var(--accent); color: var(--bg); border-color: var(--accent);" id="btn-join">CONNECT</button>
       <div id="join-error" style="color: var(--red); font-size: 11px; margin-top: 12px; min-height: 16px;"></div>
     </div>
@@ -372,7 +372,7 @@
   <div class="sidebar-brand">
     <img src="assets/img/9th.png" alt="9th Hellcats Legion emblem">
     <div>
-      <div class="logo">ASE</div>
+      <div class="logo">9TH</div>
       <div class="sub">Command Portal</div>
     </div>
   </div>
@@ -422,7 +422,7 @@
 <div class="main-content">
   <header class="main-header">
     <h1 id="header-title">DASHBOARD</h1>
-    <div class="crumb" id="header-crumb">MEMBERS PORTAL // ASE OPERATIONS</div>
+    <div class="crumb" id="header-crumb">MEMBERS PORTAL // 9TH OPERATIONS</div>
   </header>
 
   <!-- VIEW: DASHBOARD -->
@@ -527,7 +527,7 @@
       <!-- Admin Main Content -->
       <div class="admin-main" id="admin-main-shell">
         <div class="admin-topbar">
-          <span>ALPHA SECURITY ELEMENT · KODEX V4.2.1</span>
+          <span>9TH HELLCAT · KODEX V4.2.1</span>
           <div style="display:flex; gap:12px;">
             <button class="btn-tool" style="padding: 4px 10px; font-size: 10px;">Settings</button>
           </div>
@@ -615,14 +615,14 @@
         <iframe id="ash-terminal-frame" title="ASH PROTOCOL TOC Intelligence" loading="lazy" data-src="/ase-private/ash-protocol.html"></iframe>
       </div>
       <div id="ash-view-approvals" class="intel-view">
-        <iframe id="command-approval-frame" title="ASE Command Approval Desk" loading="lazy" data-src="/ase-private/command-approvals.html"></iframe>
+        <iframe id="command-approval-frame" title="9TH Command Approval Desk" loading="lazy" data-src="/ase-private/command-approvals.html"></iframe>
       </div>
       <div id="ash-view-history" class="intel-view">
-        <iframe id="command-history-frame" title="ASE Command Operation History" loading="lazy" data-src="/ase-private/operation-history.html"></iframe>
+        <iframe id="command-history-frame" title="9TH Command Operation History" loading="lazy" data-src="/ase-private/operation-history.html"></iframe>
       </div>
-      <div id="ash-view-participation" class="intel-view"><iframe id="phase8-participation-frame" title="ASE Member Participation" loading="lazy" data-src="/ase-private/phase8-participation.html"></iframe></div>
+      <div id="ash-view-participation" class="intel-view"><iframe id="phase8-participation-frame" title="9TH Member Participation" loading="lazy" data-src="/ase-private/phase8-participation.html"></iframe></div>
       <div id="ash-view-tracking" class="intel-view">
-        <iframe id="operation-tracking-frame" title="ASE Operation Tracking and After-Action Reports" loading="lazy" data-src="/ase-private/operation-tracking.html"></iframe>
+        <iframe id="operation-tracking-frame" title="9TH Operation Tracking and After-Action Reports" loading="lazy" data-src="/ase-private/operation-tracking.html"></iframe>
       </div>
     </div>
   </section>
@@ -835,7 +835,7 @@ let trackingAuthorized = false;
 
 // ───── NAVIGATION ─────
 const viewMeta = {
-  dashboard: { title: 'DASHBOARD', crumb: 'MEMBERS PORTAL // ASE OPERATIONS' },
+  dashboard: { title: 'DASHBOARD', crumb: 'MEMBERS PORTAL // 9TH OPERATIONS' },
   admin: { title: 'RECRUITMENT ADMIN', crumb: 'PERSONNEL // COMMAND CENTER' },
   intel: { title: 'INTELLIGENCE', crumb: 'OPERATION NIGHTJAR // INTEL SUBMISSION' },
   ash: { title: 'ASH PROTOCOL', crumb: 'INTELLIGENCE COMMAND // TOC INTELLIGENCE' },
@@ -1056,7 +1056,7 @@ async function fetchRosterData() {
           <div><span class="k">ROLE</span><span class="v">${esc(d.role)}</span></div>
           <div><span class="k">AVAILABILITY</span><span class="v">${esc(d.availability)}</span></div>
         </div>
-        <div class="card-why"><strong style="color:var(--ink)">WHY ASE?</strong><br>${esc(d.why)}</div>
+        <div class="card-why"><strong style="color:var(--ink)">WHY 9TH?</strong><br>${esc(d.why)}</div>
         ${pendingView ? `
           <div class="card-actions">
             <button class="approve" data-act="approve" data-id="${esc(rec.id)}">APPROVE</button>
@@ -1293,7 +1293,7 @@ async function sendToDiscord() {
 
 function downloadBrief() {
   const data = getFormData();
-  const text = `# ASE — ${data.name.toUpperCase()}
+  const text = `# 9TH — ${data.name.toUpperCase()}
 **Game:** ${data.game}
 **AO:** ${data.ao}
 **Time:** ${data.time}
@@ -1679,7 +1679,7 @@ document.getElementById('btn-share').addEventListener('click', () => {
 });
 
 document.getElementById('btn-start-host').addEventListener('click', () => {
-  const code = 'ASE-ROOM-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+  const code = '9TH-ROOM-' + Math.random().toString(36).substring(2, 6).toUpperCase();
   document.getElementById('room-code').textContent = code;
   document.getElementById('btn-start-host').textContent = 'WAITING FOR CONNECTION...';
   document.getElementById('btn-start-host').style.opacity = '0.5';
@@ -1688,7 +1688,7 @@ document.getElementById('btn-start-host').addEventListener('click', () => {
   peer = new Peer(code);
   
   peer.on('open', (id) => {
-    updateSyncStatus('host', code.replace('ASE-ROOM-', ''));
+    updateSyncStatus('host', code.replace('9TH-ROOM-', ''));
     logActivity(`Hosting tactical room: ${code}`);
   });
   
@@ -1707,7 +1707,7 @@ document.getElementById('btn-start-host').addEventListener('click', () => {
 
 document.getElementById('btn-join').addEventListener('click', () => {
   let code = document.getElementById('join-code-input').value.trim().toUpperCase();
-  if (!code.startsWith('ASE-ROOM-')) code = 'ASE-ROOM-' + code;
+  if (!code.startsWith('9TH-ROOM-')) code = '9TH-ROOM-' + code;
   
   if (code.length < 5) return;
   document.getElementById('join-error').textContent = 'Connecting...';
@@ -1768,7 +1768,7 @@ resizeCanvas();
 </script>
 
 <!-- ============================================
-     ASE // DISCORD OPERATOR IDENTITY
+     9TH // DISCORD OPERATOR IDENTITY
      Discord OAuth2 + Dynamic Clearance Display
 
      Uses existing Cloudflare Worker:
@@ -1933,7 +1933,7 @@ resizeCanvas();
 
     if (!welcome || stats.length < 3) {
       console.error(
-        "ASE: Dashboard elements not found."
+        "9TH: Dashboard elements not found."
       );
       return;
     }
@@ -1972,7 +1972,7 @@ resizeCanvas();
       }
     } catch (error) {
       console.error(
-        "ASE: Operator identity unavailable.",
+        "9TH: Operator identity unavailable.",
         error
       );
 
@@ -2042,7 +2042,7 @@ resizeCanvas();
       element(
         "div",
         "ase-operator-eyebrow",
-        "ASE // AUTHENTICATED PERSONNEL"
+        "9TH // AUTHENTICATED PERSONNEL"
       )
     );
 
@@ -2159,11 +2159,11 @@ resizeCanvas();
 
     if (headerCrumb) {
       headerCrumb.textContent =
-        "ASE // " + clearance;
+        "9TH // " + clearance;
     }
 
     console.info(
-      "ASE: Operator profile loaded successfully."
+      "9TH: Operator profile loaded successfully."
     );
   }
 
@@ -2180,7 +2180,7 @@ resizeCanvas();
 </script>
 
 <!-- ==================================================
-     ASE // OPERATOR PERSONNEL PROFILE
+     9TH // OPERATOR PERSONNEL PROFILE
      Standalone addition for 03951-S18Z.html
      Reads existing /ase-auth/me API
      Read-only | Display-only clearance
@@ -2463,7 +2463,7 @@ resizeCanvas();
 
     if (!sidebar || !main) {
       console.error(
-        "ASE PROFILE: Portal layout unavailable."
+        "9TH PROFILE: Portal layout unavailable."
       );
       return;
     }
@@ -2547,7 +2547,7 @@ resizeCanvas();
       make(
         "div",
         "ase-profile-kicker",
-        "ALPHA SECURITY ELEMENT // PERSONNEL RECORD"
+        "9TH HELLCAT // PERSONNEL RECORD"
       )
     );
 
@@ -2753,7 +2753,7 @@ resizeCanvas();
       make(
         "p",
         "ase-profile-note",
-        "ASE // Personnel information is " +
+        "9TH // Personnel information is " +
         "retrieved from your authenticated " +
         "Discord session. Clearance labels " +
         "are informational and do not grant " +
@@ -2804,7 +2804,7 @@ resizeCanvas();
 
         if (headerCrumb) {
           headerCrumb.textContent =
-            "ASE // PERSONNEL DATABASE";
+            "9TH // PERSONNEL DATABASE";
         }
 
         loadProfile();
@@ -2992,12 +2992,12 @@ resizeCanvas();
       profileLoaded = true;
 
       console.info(
-        "ASE PROFILE: Operator verified."
+        "9TH PROFILE: Operator verified."
       );
 
     } catch (error) {
       console.error(
-        "ASE PROFILE:",
+        "9TH PROFILE:",
         error
       );
 

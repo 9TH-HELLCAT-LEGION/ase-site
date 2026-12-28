@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASE // STANDARD OPERATING PROCEDURES</title>
+<title>9TH // STANDARD OPERATING PROCEDURES</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/9th.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="css/pages.css">
 
 <style>
-/* ASE SOP EXTENSION — SELF-CONTAINED */
+/* 9TH SOP EXTENSION — SELF-CONTAINED */
 #ase-directory {
   --green: #e97282;
   --border: #4c3235;
@@ -204,8 +204,8 @@
 
 <header class="nav">
   <a href="index.html" class="nav-logo">
-    <span class="nav-mark">ASE</span>
-    <span class="nav-sub">ALPHA SECURITY ELEMENT</span>
+    <span class="nav-mark">9TH</span>
+    <span class="nav-sub">9TH HELLCAT</span>
   </a>
   <nav class="nav-links">
     <a href="index.html">HOME</a>
@@ -234,8 +234,8 @@
 
 <footer class="footer">
   <div class="footer-col">
-    <span class="nav-mark">ASE</span>
-    <p>Alpha Security Element<br>Arma Reforger · PvP Only</p>
+    <span class="nav-mark">9TH</span>
+    <p>9th Hellcat<br>Arma Reforger · PvP Only</p>
   </div>
   <div class="footer-col">
     <h4>UNIT</h4>
@@ -250,7 +250,7 @@
     <a href="rules.html">Server Rules</a>
   </div>
   <div class="footer-bottom">
-    <span>© <span id="year"></span> Alpha Security Element</span>
+    <span>© <span id="year"></span> 9th Hellcat</span>
     <span>Fight. Learn. Improve. Lead.</span>
   </div>
 </footer>
@@ -273,7 +273,7 @@
   const btn = document.getElementById('sop-submit');
   const errorEl = document.getElementById('sop-error');
 
-  // Original ASE doctrine content.
+  // Original 9TH doctrine content.
   // This does not replace Worker-provided SOP content.
   const categories = [
     {
@@ -285,7 +285,7 @@
           title: 'Unit Conduct & Regulations',
           topics: [
             ['Professional Conduct',
-              'Every ASE operator represents Alpha Security Element during official operations, training, allied community activities and public interactions. Members must treat fellow operators, guests and partner units respectfully.'],
+              'Every 9TH operator represents 9th Hellcat during official operations, training, allied community activities and public interactions. Members must treat fellow operators, guests and partner units respectfully.'],
             ['Real Life First',
               'Work, education, family and personal responsibilities take priority over unit activities. Members should communicate expected absences when practical.'],
             ['Integrity & Accountability',
@@ -293,7 +293,7 @@
             ['Conflict Resolution',
               'Disagreements must be handled constructively. Members may respectfully question decisions and request leadership review.'],
             ['Operational Security',
-              'Restricted unit materials, personnel information and internal planning must remain within authorized ASE channels.']
+              'Restricted unit materials, personnel information and internal planning must remain within authorized 9TH channels.']
           ]
         },
         {
@@ -309,7 +309,7 @@
             ['Incident Reporting',
               'Report accidental friendly fire, rule violations and mission disruptions to the designated event leader.'],
             ['Community Compliance',
-              'ASE personnel must comply with the rules of allied and public servers during external operations.']
+              '9TH personnel must comply with the rules of allied and public servers during external operations.']
           ]
         },
         {
@@ -317,7 +317,7 @@
           title: 'Equipment & Loadout Standards',
           topics: [
             ['Authorized Equipment',
-              'Use ASE-approved faction equipment and division-specific loadouts where required by mission command.'],
+              'Use 9TH-approved faction equipment and division-specific loadouts where required by mission command.'],
             ['Role Assignment',
               'Equipment should reflect the assigned Arma Reforger role, including automatic rifleman, grenadier, medic, pilot and logistics personnel.'],
             ['Pre-Operation Inspection',
@@ -337,7 +337,7 @@
             ['Station Leadership',
               'Station Chiefs, Deputy Chiefs and Unit Chiefs coordinate station personnel, training readiness and administration.'],
             ['Operational Assignments',
-              'S3, S2 and S1 responsibilities follow their officially assigned ASE duties. S2 is not automatically classified as staff.'],
+              'S3, S2 and S1 responsibilities follow their officially assigned 9TH duties. S2 is not automatically classified as staff.'],
             ['Field Personnel',
               'Special Agents, Field Agents and Operators fulfill assigned responsibilities within the chain of command.'],
             ['Squad & Team Leadership',
@@ -461,7 +461,7 @@
             ['Assessment',
               'Instructors evaluate communication, teamwork, rule compliance, scenario awareness and objective completion.'],
             ['Certification',
-              'Successful candidates receive Tier 3 CQC qualification according to ASE training policy.'],
+              'Successful candidates receive Tier 3 CQC qualification according to 9TH training policy.'],
             ['Remediation',
               'Operators who do not meet the standard receive feedback and may repeat the evaluation.']
           ]
@@ -514,32 +514,32 @@
 
     root.innerHTML = `
       <div class="eyebrow">
-        ASE // TRAINING COMMAND // DOCTRINE LIBRARY
+        9TH // TRAINING COMMAND // DOCTRINE LIBRARY
       </div>
       <h2 class="directory-title">
         STANDARD OPERATING PROCEDURES
       </h2>
       <p class="intro">
         Internal training and operational doctrine for
-        Alpha Security Element personnel. Select a
+        9th Hellcat personnel. Select a
         category to expand its modules, then choose
         a training subject to review its content.
       </p>
       <div class="tags">
-        <span class="tag">ASE-DOC-001 / 005</span>
+        <span class="tag">9TH-DOC-001 / 005</span>
         <span class="tag">ALL DIVISIONS</span>
         <span class="tag">TIER 3 // CQC</span>
       </div>
       <div class="layout">
         <aside class="sidebar"
-          aria-label="ASE SOP directory">
+          aria-label="9TH SOP directory">
         </aside>
         <article class="viewer"
           aria-live="polite">
         </article>
       </div>
       <div class="directory-footer">
-        ALPHA SECURITY ELEMENT // INTERNAL TRAINING
+        9TH HELLCAT // INTERNAL TRAINING
         // FIGHT. LEARN. IMPROVE. LEAD.
       </div>
     `;
@@ -564,7 +564,7 @@
 
       const code = document.createElement('div');
       code.className = 'module-code';
-      code.textContent = 'ASE // ' + module.id;
+      code.textContent = '9TH // ' + module.id;
 
       const heading = document.createElement('h2');
       heading.textContent = module.title;
@@ -586,7 +586,7 @@
       notice.textContent =
         module.id.startsWith('005')
           ? 'CQB training is conducted in Arma Reforger simulation environments. Tier 3 certification requires instructor evaluation.'
-          : 'General Doctrine applies to all ASE divisions and personnel regardless of rank or assignment.';
+          : 'General Doctrine applies to all 9TH divisions and personnel regardless of rank or assignment.';
 
       viewer.append(notice);
     }
@@ -720,7 +720,7 @@
       // Rename visible aviation division references.
       rename160th(content);
 
-      // Insert new interactive ASE directory.
+      // Insert new interactive 9TH directory.
       insertDirectory();
 
       gate.hidden = true;

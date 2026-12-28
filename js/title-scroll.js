@@ -1,11 +1,11 @@
 // browser-tab title cycler — visible "scrolling text" in the tab
 (() => {
   const MESSAGES = [
-    'ASE // PMC // OMEGA COMMS // 0ASW-0618 // UNCLASSIFIED',
-    'ASE // OPERATIONAL',
-    'ASE // PVP ONLY // OLD GUARD REVIVAL',
-    'ASE // FIGHT AS ONE',
-    'ASE // EST. 2026',
+    '9TH // PMC // OMEGA COMMS // 0ASW-0618 // UNCLASSIFIED',
+    '9TH // OPERATIONAL',
+    '9TH // PVP ONLY // OLD GUARD REVIVAL',
+    '9TH // FIGHT AS ONE',
+    '9TH // EST. 2026',
   ];
 
   let idx = 0;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ASE // TACTICAL PLANNING BOARD</title>
+<title>9TH // TACTICAL PLANNING BOARD</title>
 <style>
   /* ───── RESET & VARIABLES ───── */
   :root {
@@ -163,7 +163,7 @@
     <!-- Join View -->
     <div id="pane-join" class="sync-pane">
       <p>Enter the exact Room ID from your squad leader.</p>
-      <input type="text" id="join-code-input" placeholder="ASE-ROOM-XXXX" style="text-transform: uppercase;">
+      <input type="text" id="join-code-input" placeholder="9TH-ROOM-XXXX" style="text-transform: uppercase;">
       <button class="btn-tool" style="width: 100%; background: var(--accent); color: var(--bg); border-color: var(--accent);" id="btn-join">CONNECT</button>
       <div id="join-error" style="color: #ed4245; font-size: 11px; margin-top: 12px; min-height: 16px;"></div>
     </div>
@@ -324,8 +324,8 @@ document.getElementById('btn-share').addEventListener('click', () => {
 });
 
 document.getElementById('btn-start-host').addEventListener('click', () => {
-  // Generate a random ID (e.g. ASE-ROOM-X8Y9)
-  const code = 'ASE-ROOM-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+  // Generate a random ID (e.g. 9TH-ROOM-X8Y9)
+  const code = '9TH-ROOM-' + Math.random().toString(36).substring(2, 6).toUpperCase();
   document.getElementById('room-code').textContent = code;
   document.getElementById('btn-start-host').textContent = 'WAITING FOR CONNECTION...';
   document.getElementById('btn-start-host').style.opacity = '0.5';
@@ -335,7 +335,7 @@ document.getElementById('btn-start-host').addEventListener('click', () => {
   
   peer.on('open', (id) => {
     console.log('Hosting on Peer ID:', id);
-    updateSyncStatus('host', code.replace('ASE-ROOM-', ''));
+    updateSyncStatus('host', code.replace('9TH-ROOM-', ''));
   });
   
   peer.on('connection', (connection) => {
@@ -355,7 +355,7 @@ document.getElementById('btn-start-host').addEventListener('click', () => {
 
 document.getElementById('btn-join').addEventListener('click', () => {
   let code = document.getElementById('join-code-input').value.trim().toUpperCase();
-  if (!code.startsWith('ASE-ROOM-')) code = 'ASE-ROOM-' + code;
+  if (!code.startsWith('9TH-ROOM-')) code = '9TH-ROOM-' + code;
   
   if (code.length < 5) return;
   

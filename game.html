@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASE · OPERATION NIGHTJAR</title>
+<title>9TH · OPERATION NIGHTJAR</title>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-        /* ASE Tactical Palette */
+        /* 9TH Tactical Palette */
         --bg: #090808;            
         --bg-panel: #120f0f;      
         --bg-card: #191415;       
@@ -22,7 +22,7 @@
         --text-dim: #d26372;      
         --text-muted: #74585c;
         
-        /* ASE Accents */
+        /* 9TH Accents */
         --green: #e7001f;         
         --green-pale: #ff2946;
         --green-dark: #4d282d;
@@ -76,7 +76,7 @@
         letter-spacing: 2px;
         text-transform: uppercase;
     }
-    /* Custom ASE Logo Shield */
+    /* Custom 9TH Logo Shield */
     .logo-mark {
         width: 34px;
         height: 34px;
@@ -1334,7 +1334,7 @@
         <div class="logo-mark">
             <div class="logo-inner">A</div>
         </div>
-        <span>ASE</span>
+        <span>9TH</span>
     </div>
     <div class="nav-section">
         <div class="nav-item active" data-page="dashboard"><span class="icon">◈</span>Dashboard</div>
@@ -1352,16 +1352,16 @@
     </div>
     <div style="flex:1;"></div>
     <div style="padding:16px 18px; border-top:1px solid var(--border); font-size:0.65rem; color:var(--text-muted);">
-        <div style="color:var(--text-dim); margin-bottom:4px;" id="sidebar-agent-name">ASE · AGENT JD</div>
+        <div style="color:var(--text-dim); margin-bottom:4px;" id="sidebar-agent-name">9TH · AGENT JD</div>
         <div>Secure. Compliant. Trusted.</div>
-        <div style="margin-top:8px;">© 2025 ASE Global.</div>
+        <div style="margin-top:8px;">© 2025 9TH Global.</div>
     </div>
 </aside>
 
 <!-- MAIN -->
 <main class="main">
     <div class="topbar">
-        <div class="topbar-title" id="topbar-title">ALPHA SECURITY ELEMENT <span>·</span> KODEX v4.2.1</div>
+        <div class="topbar-title" id="topbar-title">9TH HELLCAT <span>·</span> KODEX v4.2.1</div>
         <div class="topbar-actions">
             <div class="timer-badge" id="case-timer">
                 <span>◷</span>
@@ -1586,7 +1586,7 @@
                             <div class="profile-codename" id="profile-codename-display">AGENT JD</div>
                             <div class="profile-role" id="profile-role-display">Operator · Case NIGHTJAR-2025-0417</div>
                             <div class="profile-badges">
-                                <span class="profile-badge gold" id="profile-agency-badge" style="display:none;">ASE</span>
+                                <span class="profile-badge gold" id="profile-agency-badge" style="display:none;">9TH</span>
                                 <span class="profile-badge" id="profile-clearance-badge">LEVEL 3</span>
                                 <span class="profile-badge blue">ACTIVE</span>
                             </div>
@@ -1596,7 +1596,7 @@
                     <div class="form-row">
                         <label class="form-label">Agency / Affiliation</label>
                         <select class="form-select" id="profile-agency-select">
-                            <option value="ASE">ASE | Alpha Security Element</option>
+                            <option value="9TH">9TH | 9th Hellcat</option>
                             <option value="DoD">DoD | Contractor</option>
                             <option value="LE">LE | Law Enforcement Detective</option>
                             <option value="FBI">FBI | Analyst</option>
@@ -1698,7 +1698,7 @@
                     </div>
                     <div class="record-row">
                         <span class="record-k">Agency</span>
-                        <span class="record-v" id="record-agency">ASE</span>
+                        <span class="record-v" id="record-agency">9TH</span>
                     </div>
                     <div class="record-row">
                         <span class="record-k">Role</span>
@@ -2466,10 +2466,10 @@
             codename: 'AGENT JD',
             gender: 'neutral',
             clearance: 'LEVEL 3',
-            agency: 'ASE',
+            agency: '9TH',
         },
         agencies: {
-            'ASE':        { code: 'ASE',        label: 'Alpha Security Element',          full: 'ASE | Armed Security / PSD Unit',              color: '#f20020', role: 'Operator' },
+            '9TH':        { code: '9TH',        label: '9th Hellcat',          full: '9TH | Armed Security / PSD Unit',              color: '#f20020', role: 'Operator' },
             'KODEX':      { code: 'KODEX',      label: 'Kodex Global',                    full: 'KODEX — International Cyber Task Force',      color: '#ff1131', role: 'Field Analyst' },
             'DoD':        { code: 'DoD',        label: 'Department of Defense',           full: 'DoD | Contractor — Defense Cyber Operations', color: '#c9001b', role: 'Contractor' },
             'LE':         { code: 'LE',         label: 'Law Enforcement',                full: 'LE | Law Enforcement Detective',              color: '#ff0123', role: 'Detective' },
@@ -4842,7 +4842,7 @@
         const elapsed = state.elapsedMs || (Date.now() - state.started);
         const mins = Math.floor(elapsed / 60000);
         const secs = Math.floor((elapsed % 60000) / 1000);
-        const agency = SHARED.agencies[SHARED.agentState.agency] || SHARED.agencies['ASE'];
+        const agency = SHARED.agencies[SHARED.agentState.agency] || SHARED.agencies['9TH'];
         const lines = [];
         lines.push('════════════════════════════════════════════════════════');
         lines.push(`  ${agency.code} — OPERATION NIGHTJAR CASE FILE`);
@@ -5060,12 +5060,12 @@
             const welcome = $('welcome-title');
             if (welcome) {
                 const firstName = name.replace(/^AGENT\s+/i, '').replace(/[-_]/g, ' ').split(/\s+/)[0] || 'Agent';
-                const agency = SHARED.agencies[SHARED.agentState.agency] || SHARED.agencies['ASE'];
+                const agency = SHARED.agencies[SHARED.agentState.agency] || SHARED.agencies['9TH'];
                 welcome.textContent = `Welcome back, ${firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase()} — ${agency.code}`;
             }
             const sidebar = $('sidebar-agent-name');
             if (sidebar) {
-                const agency = SHARED.agencies[SHARED.agentState.agency] || SHARED.agencies['ASE'];
+                const agency = SHARED.agencies[SHARED.agentState.agency] || SHARED.agencies['9TH'];
                 sidebar.textContent = `${agency.code} · ${name}`;
             }
         }
@@ -5077,7 +5077,7 @@
         }
 
         function applyAgency(code) {
-            const agency = SHARED.agencies[code] || SHARED.agencies['ASE'];
+            const agency = SHARED.agencies[code] || SHARED.agencies['9TH'];
             SHARED.agentState.agency = code;
 
             const roleEl = $('profile-role-display');
@@ -5112,7 +5112,7 @@
             const c = $('profile-clearance-select');
             if (c) c.value = SHARED.agentState.clearance;
             const a = $('profile-agency-select');
-            if (a) a.value = SHARED.agentState.agency || 'ASE';
+            if (a) a.value = SHARED.agentState.agency || '9TH';
             const p = $('profile-pronoun-select');
             if (p) p.value = SHARED.agentState.gender || 'neutral';
 
@@ -5123,7 +5123,7 @@
             const cbadge = $('profile-clearance-badge');
             if (cbadge) cbadge.textContent = SHARED.agentState.clearance;
 
-            applyAgency(SHARED.agentState.agency || 'ASE');
+            applyAgency(SHARED.agentState.agency || '9TH');
 
             const kodexState = KODEX.state();
             const njState = NIGHTJAR.state();
@@ -5154,7 +5154,7 @@
             load();
             applyCodename(SHARED.agentState.codename);
             applyClearance(SHARED.agentState.clearance);
-            applyAgency(SHARED.agentState.agency || 'ASE');
+            applyAgency(SHARED.agentState.agency || '9TH');
 
             const cn = $('profile-codename-select');
             if (cn) {
@@ -5175,7 +5175,7 @@
             }
             const ag = $('profile-agency-select');
             if (ag) {
-                ag.value = SHARED.agentState.agency || 'ASE';
+                ag.value = SHARED.agentState.agency || '9TH';
                 ag.addEventListener('change', (e) => {
                     if (!e.target.value) return;
                     applyAgency(e.target.value);
@@ -5203,10 +5203,10 @@
                     SHARED.agentState.codename = 'AGENT JD';
                     SHARED.agentState.clearance = 'LEVEL 3';
                     SHARED.agentState.gender = 'neutral';
-                    SHARED.agentState.agency = 'ASE';
+                    SHARED.agentState.agency = '9TH';
                     applyCodename('AGENT JD');
                     applyClearance('LEVEL 3');
-                    applyAgency('ASE');
+                    applyAgency('9TH');
                     renderProfilePage();
                     save();
                     toast('Profile reset', 'Restored defaults.', 'warn');
@@ -5282,7 +5282,7 @@
         function downloadCaseFile(sid) {
             const sc = NIGHTJAR.getScenarios()[sid];
             const title = sc ? sc.title : (SCENARIO_TITLES[sid] || sid.toUpperCase());
-            const agency = SHARED.agencies[SHARED.agentState.agency] || SHARED.agencies['ASE'];
+            const agency = SHARED.agencies[SHARED.agentState.agency] || SHARED.agencies['9TH'];
             const lines = [];
             lines.push('════════════════════════════════════════════════════════');
             lines.push(`  ${agency.code} CASE FILE — ${title}`);
@@ -5294,7 +5294,7 @@
             lines.push(`Agency:       ${agency.full}`);
             lines.push(`Generated:    ${new Date().toISOString()}`);
             lines.push('');
-            lines.push('This case file was generated from the ASE/NIGHTJAR unified portal.');
+            lines.push('This case file was generated from the 9TH/NIGHTJAR unified portal.');
             lines.push('For full evidence transcripts, export from within the NIGHTJAR server view.');
             lines.push('');
             lines.push('════════════════════════════════════════════════════════');
@@ -5344,7 +5344,7 @@
                     const rid = btn.dataset.downloadRequest;
                     const req = requests.find(x => x.id === rid);
                     if (!req) return;
-                    const agency = SHARED.agencies[SHARED.agentState.agency] || SHARED.agencies['ASE'];
+                    const agency = SHARED.agencies[SHARED.agentState.agency] || SHARED.agencies['9TH'];
                     const lines = [];
                     lines.push('════════════════════════════════════════════════════════');
                     lines.push(`  ${agency.code} LEGAL REQUEST — ${req.id}`);
@@ -5421,10 +5421,10 @@
                         warrant: 'FEDERAL ARREST WARRANT AFFIDAVIT\nCase NIGHTJAR-2025-0417',
                         wiretap: 'TITLE III WIRETAP APPLICATION\n(18 U.S.C. § 2518)',
                     };
-                    const agency = SHARED.agencies[SHARED.agentState.agency] || SHARED.agencies['ASE'];
+                    const agency = SHARED.agencies[SHARED.agentState.agency] || SHARED.agencies['9TH'];
                     const txt = `${headers[t]}\n\n` +
                         '════════════════════════════════════════════════════════\n' +
-                        'This is a TEMPLATE document generated by the ASE portal.\n' +
+                        'This is a TEMPLATE document generated by the 9TH portal.\n' +
                         'Fill in case-specific details before filing.\n' +
                         '════════════════════════════════════════════════════════\n\n' +
                         `CASE NUMBER: NIGHTJAR-2025-0417\n` +
@@ -6198,7 +6198,7 @@
             HELP.render();
         } else {
             $('page-dashboard').classList.add('active');
-            if (titleEl) titleEl.innerHTML = 'ALPHA SECURITY ELEMENT <span>·</span> KODEX v4.2.1';
+            if (titleEl) titleEl.innerHTML = '9TH HELLCAT <span>·</span> KODEX v4.2.1';
         }
     }
 
@@ -6218,16 +6218,16 @@
     window.__NAV = { switchPage };
 
     const TITLES = [
-        'ASE · OPERATION NIGHTJAR',
-        'ALPHA SECURITY ELEMENT',
+        '9TH · OPERATION NIGHTJAR',
+        '9TH HELLCAT',
         'OPERATION NIGHTJAR · SERVER HUB',
-        'ASE · TACTICAL COMMAND',
+        '9TH · TACTICAL COMMAND',
         '◉ NIGHTJAR · SERVERS ACTIVE',
-        'ASE · SECURE. COMPLIANT. TRUSTED.',
+        '9TH · SECURE. COMPLIANT. TRUSTED.',
         '◉ OPERATION NIGHTJAR · LIVE',
-        'ASE · INTEL SYNC ENABLED',
+        '9TH · INTEL SYNC ENABLED',
         '◉ NIGHTJAR · RINGLEADER UNKNOWN',
-        'ASE · CASE NIGHTJAR-2025-0417',
+        '9TH · CASE NIGHTJAR-2025-0417',
     ];
     let titleIdx = 0;
     function rotateTitle() {
@@ -6252,8 +6252,8 @@
             NIGHTJAR.renderTimer();
         }, 500);
         setTimeout(() => toast(
-            'ASE SYSTEM ONLINE',
-            'Alpha Security Element terminal ready. File requests in KODEX to unmask suspects in Nightjar.',
+            '9TH SYSTEM ONLINE',
+            '9th Hellcat terminal ready. File requests in KODEX to unmask suspects in Nightjar.',
             'intel'
         ), 600);
     });

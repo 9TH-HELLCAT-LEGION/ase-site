@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ASE // OPERATOR GENERATOR</title>
+<title>9TH // OPERATOR GENERATOR</title>
 <meta name="robots" content="noindex, nofollow" />
 <link rel="icon" href="assets/img/9th.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,7 +88,7 @@
       <div class="dc-head">
         <div class="dc-title">
           <h2 id="op-callsign">—</h2>
-          <p id="op-id">ASE-OP-0000</p>
+          <p id="op-id">9TH-OP-0000</p>
         </div>
         <div class="dc-class">CLASSIFIED</div>
       </div>
@@ -121,7 +121,7 @@
       </div>
 
       <div class="dc-footer">
-        <span>ASE COMMAND // SECURE</span>
+        <span>9TH COMMAND // SECURE</span>
         <span id="op-date">—</span>
       </div>
     </div>
@@ -131,7 +131,7 @@
       <button class="gen-btn" id="gen-btn">Generate Operator</button>
       <ul class="gen-list">
         <li>Names drawn from AU/NZ regional flora & fauna</li>
-        <li>Specializations follow ASE pipeline logic</li>
+        <li>Specializations follow 9TH pipeline logic</li>
         <li>Weaponry matched to role</li>
         <li>Clearance is randomized (L1–L5)</li>
         <li>IDs are unique per generation</li>
@@ -185,9 +185,9 @@
     // Callsign
     const callsign = pick(callsigns);
     
-    // ID (e.g. ASE-OP-4192)
+    // ID (e.g. 9TH-OP-4192)
     const idNum = randInt(1000, 9999);
-    const id = `ASE-OP-${idNum}`;
+    const id = `9TH-OP-${idNum}`;
 
     // Role & Weapon
     const roleObj = pick(roles);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ASE // OPERATIONS DESK</title>
+<title>9TH // OPERATIONS DESK</title>
 <style>
   /* ───── RESET & VARIABLES ───── */
   :root {
@@ -160,7 +160,7 @@
 
 <div class="desk-wrap">
   <div class="desk-header">
-    <!-- ASE Crest SVG -->
+    <!-- 9TH Crest SVG -->
     <img class="desk-crest" src="assets/img/9th.png" alt="9th Hellcats Legion emblem" />
 
     <div class="desk-header-text">
@@ -469,12 +469,12 @@ async function sendToDiscord() {
       { name: '5. COMMAND & SIGNAL', value: data.sig },
       { name: '📡 RADIO NETS', value: `**CMD:** ${data.nets.cmd}\n**FT:** ${data.nets.fireteam}\n**EMERG:** ${data.nets.emergency}\n**CAS:** ${data.nets.cas}` }
     ],
-    footer: { text: 'ASE COMMAND // SECURE TRANSMISSION' },
+    footer: { text: '9TH COMMAND // SECURE TRANSMISSION' },
     timestamp: new Date().toISOString()
   };
 
   const payload = {
-    username: 'ASE Command',
+    username: '9TH Command',
     embeds: [embed]
   };
 
@@ -514,7 +514,7 @@ async function sendToDiscord() {
 
 function downloadBrief() {
   const data = getFormData();
-  const text = `# ASE — ${data.name.toUpperCase()}
+  const text = `# 9TH — ${data.name.toUpperCase()}
 **Game:** ${data.game}
 
 **AO**

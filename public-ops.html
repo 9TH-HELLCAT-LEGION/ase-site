@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ASE // PUBLIC OPS</title>
+<title>9TH // PUBLIC OPS</title>
 <style>
   /* ───── RESET & VARIABLES ───── */
   :root {
@@ -227,7 +227,7 @@
     </div>
     <div id="pane-join" class="sync-pane">
       <p>Enter the exact Room ID from your squad leader.</p>
-      <input type="text" id="join-code-input" placeholder="ASE-ROOM-XXXX" style="text-transform: uppercase;">
+      <input type="text" id="join-code-input" placeholder="9TH-ROOM-XXXX" style="text-transform: uppercase;">
       <button class="btn-tool" style="width: 100%; background: var(--accent); color: var(--bg); border-color: var(--accent);" id="btn-join">CONNECT</button>
       <div id="join-error" style="color: #ed4245; font-size: 11px; margin-top: 12px; min-height: 16px;"></div>
     </div>
@@ -239,7 +239,7 @@
   <div class="sidebar-brand">
     <img src="assets/img/9th.png" alt="9th Hellcats Legion emblem">
     <div>
-      <div class="logo">ASE</div>
+      <div class="logo">9TH</div>
       <div class="sub">Public Ops</div>
     </div>
   </div>
@@ -602,7 +602,7 @@ async function sendToDiscord() {
       { name: '5. COMMAND & SIGNAL', value: data.sig },
       { name: '📡 RADIO NETS', value: `**CMD:** ${data.nets.cmd}\n**FT:** ${data.nets.fireteam}\n**EMERG:** ${data.nets.emergency}\n**CAS:** ${data.nets.cas}` }
     ],
-    footer: { text: 'ASE COMMAND // SECURE TRANSMISSION' },
+    footer: { text: '9TH COMMAND // SECURE TRANSMISSION' },
     timestamp: new Date().toISOString()
   };
 
@@ -614,7 +614,7 @@ async function sendToDiscord() {
     const res = await fetch(url.toString(), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username: 'ASE Command', embeds: [embed] })
+      body: JSON.stringify({ username: '9TH Command', embeds: [embed] })
     });
 
     if (!res.ok) throw new Error(`Discord rejected: ${res.status}`);
@@ -639,7 +639,7 @@ async function sendToDiscord() {
 
 function downloadBrief() {
   const data = getFormData();
-  const text = `# ASE — ${data.name.toUpperCase()}
+  const text = `# 9TH — ${data.name.toUpperCase()}
 **Game:** ${data.game}
 **AO:** ${data.ao}
 **Time:** ${data.time}
@@ -1022,7 +1022,7 @@ document.getElementById('btn-share').addEventListener('click', () => {
 });
 
 document.getElementById('btn-start-host').addEventListener('click', () => {
-  const code = 'ASE-ROOM-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+  const code = '9TH-ROOM-' + Math.random().toString(36).substring(2, 6).toUpperCase();
   document.getElementById('room-code').textContent = code;
   document.getElementById('btn-start-host').textContent = 'WAITING FOR CONNECTION...';
   document.getElementById('btn-start-host').style.opacity = '0.5';
@@ -1031,7 +1031,7 @@ document.getElementById('btn-start-host').addEventListener('click', () => {
   peer = new Peer(code);
   
   peer.on('open', (id) => {
-    updateSyncStatus('host', code.replace('ASE-ROOM-', ''));
+    updateSyncStatus('host', code.replace('9TH-ROOM-', ''));
   });
   
   peer.on('connection', (connection) => {
@@ -1049,7 +1049,7 @@ document.getElementById('btn-start-host').addEventListener('click', () => {
 
 document.getElementById('btn-join').addEventListener('click', () => {
   let code = document.getElementById('join-code-input').value.trim().toUpperCase();
-  if (!code.startsWith('ASE-ROOM-')) code = 'ASE-ROOM-' + code;
+  if (!code.startsWith('9TH-ROOM-')) code = '9TH-ROOM-' + code;
   
   if (code.length < 5) return;
   document.getElementById('join-error').textContent = 'Connecting...';

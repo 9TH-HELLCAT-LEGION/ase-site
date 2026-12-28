@@ -1,6 +1,6 @@
 
 /*
-  ASE // PAGE TRANSITIONS
+  9TH // PAGE TRANSITIONS
   Fixed same-page anchor navigation
   Prevents black-screen navigation issues
 */
