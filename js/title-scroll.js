@@ -3,7 +3,7 @@
   const MESSAGES = [
     '9TH // PMC // OMEGA COMMS // 0ASW-0618 // UNCLASSIFIED',
     '9TH // OPERATIONAL',
-    '9TH // PVP ONLY // OLD GUARD REVIVAL',
+    '9TH // PVP ONLY // THE WARFIGHTING SOCIETY',
     '9TH // FIGHT AS ONE',
     '9TH // EST. 2026',
   ];
