@@ -1,6 +1,6 @@
 // live Discord stats — pulls guild widget data from the browser
 (() => {
-  const GUILD_ID = '1531665229493174442';
+  const GUILD_ID = '1366739932994998323';
   const API = `https://discord.com/api/guilds/${GUILD_ID}/widget.json`;
 
   const onlineEl  = document.getElementById('dc-online');
