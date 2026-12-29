@@ -383,7 +383,7 @@
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
       DASHBOARD
     </button>
-    <button class="nav-item" data-view="admin">
+    <button class="nav-item" data-view="admin" id="admin-nav" hidden aria-hidden="true">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       RECRUITMENT ADMIN
     </button>
@@ -833,6 +833,21 @@ let trackingAuthorized = false;
   } catch (_) { /* Fail closed */ }
 })();
 
+// Recruitment Admin visibility is cosmetic; the Cloudflare Worker checks the Discord role on every admin request.
+let adminAuthorized = false;
+const adminAccessPromise = (async () => {
+  try {
+    const res = await fetch('/ase-auth/admin-access', { credentials: 'same-origin', cache: 'no-store' });
+    if (!res.ok) return false;
+    const data = await res.json();
+    if (data.allowed !== true) return false;
+    adminAuthorized = true;
+    const button = document.getElementById('admin-nav');
+    if (button) { button.hidden = false; button.removeAttribute('aria-hidden'); }
+    return true;
+  } catch (_) { return false; /* Fail closed */ }
+})();
+
 // ───── NAVIGATION ─────
 const viewMeta = {
   dashboard: { title: 'DASHBOARD', crumb: 'MEMBERS PORTAL // 9TH OPERATIONS' },
@@ -851,6 +866,7 @@ document.getElementById('ash-terminal-frame')?.addEventListener('load', function
 document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
   btn.addEventListener('click', () => {
     const v = btn.dataset.view;
+    if (v === 'admin' && !adminAuthorized) return;
     if (v === 'ash' && !ashAuthorized) return;
     if (v === 'ash') {
       const frame = document.getElementById('ash-terminal-frame');
@@ -996,8 +1012,8 @@ async function fetchRosterData() {
 }
 
 (() => {
-  const API_LIST = 'https://ase-api.1sfodboot.workers.dev/admin/list';
-  const API_DECIDE = 'https://ase-api.1sfodboot.workers.dev/admin/decide';
+  const API_LIST = '/ase-auth/admin/list';
+  const API_DECIDE = '/ase-auth/admin/decide';
 
   const gate = document.getElementById('admin-gate');
   const shell = document.getElementById('admin-auth-shell');
@@ -1015,6 +1031,7 @@ async function fetchRosterData() {
   const fmtDate = (iso) => iso ? new Date(iso).toLocaleString() : '—';
 
   const unlock = (token, recruiter) => {
+    if (!adminAuthorized) return;
     sessionStorage.setItem('ase_admin_token', token);
     sessionStorage.setItem('ase_recruiter', recruiter);
     gate.hidden = true;
@@ -1024,6 +1041,7 @@ async function fetchRosterData() {
   };
 
   gateBtn.addEventListener('click', () => {
+    if (!adminAuthorized) return;
     const t = tokenIn.value.trim();
     const r = recruiterIn.value.trim() || 'recruiter';
     if (!t) { errorEl.textContent = 'Enter the admin token.'; return; }
@@ -1037,7 +1055,10 @@ async function fetchRosterData() {
     location.reload();
   });
 
-  if (getToken()) unlock(getToken(), getRecruiter());
+  (async () => {
+    if (!(await adminAccessPromise)) return;
+    if (getToken()) unlock(getToken(), getRecruiter());
+  })();
 
   const card = (rec, pendingView) => {
     const d = rec.data;
@@ -1070,14 +1091,15 @@ async function fetchRosterData() {
   };
 
   const load = async () => {
+    if (!adminAuthorized) return;
     const token = getToken();
     if (!token) return;
     try {
       const r = await fetch(API_LIST, { headers: { 'x-ase-token': token } });
-      if (r.status === 401) { 
-        errorEl.textContent = 'Invalid token. Try again.';
-        logout.click(); 
-        return; 
+      if (r.status === 401 || r.status === 403) {
+        errorEl.textContent = 'Admin access denied or invalid token.';
+        logout.click();
+        return;
       }
       const { pending, decided } = await r.json();
 
@@ -1093,7 +1115,7 @@ async function fetchRosterData() {
 
   document.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-act]');
-    if (!btn) return;
+    if (!btn || !adminAuthorized) return;
     const { act, id } = btn.dataset;
     const note = act === 'deny' ? (prompt('Reason for denial (optional):') || '') : '';
     btn.disabled = true;
@@ -1775,10 +1797,11 @@ resizeCanvas();
      /ase-auth/me
 
      Clearance classifications:
-     CONFIDENTIAL
-     SECRET
-     TOP SECRET
-     TOP SECRET // SCI
+     LEVEL 1
+     LEVEL 2
+     LEVEL 3
+     LEVEL 4
+     LEVEL 5
 
      DISPLAY ONLY - NO ACCESS RULE CHANGES
 ============================================ -->
@@ -1889,10 +1912,11 @@ resizeCanvas();
   const PROFILE_ENDPOINT = "/ase-auth/me";
 
   const VALID_CLEARANCES = new Set([
-    "CONFIDENTIAL",
-    "SECRET",
-    "TOP SECRET",
-    "TOP SECRET // SCI"
+    "LEVEL 1",
+    "LEVEL 2",
+    "LEVEL 3",
+    "LEVEL 4",
+    "LEVEL 5"
   ]);
 
   function element(tag, className, text) {
@@ -2389,10 +2413,11 @@ resizeCanvas();
   const PROFILE_API = "/ase-auth/me";
 
   const CLEARANCE_NAMES = new Set([
-    "CONFIDENTIAL",
-    "SECRET",
-    "TOP SECRET",
-    "TOP SECRET // SCI"
+    "LEVEL 1",
+    "LEVEL 2",
+    "LEVEL 3",
+    "LEVEL 4",
+    "LEVEL 5"
   ]);
 
   let profileLoaded = false;
@@ -2826,12 +2851,10 @@ resizeCanvas();
     if (!target) return;
     target.replaceChildren();
     const logos = {
-      "HADES": "hades.png",
-      "IRON RAIN": "iron-rain.png",
-      "ASH PROTOCOL": "ash-protocol.png",
-      "REAPER": "reaper.png",
-      "VALKYRIE": "valkyrie.png",
-      "FOREIGN ATTACHMENT": "foreign-attachment.png"
+      "4th Renegade Battalion": "9th.png",
+      "Renegades": "9th.png",
+      "6th Infantry Company": "9th.png",
+      "Hellcat Company": "9th.png"
     };
     const names = new Set();
     if (Array.isArray(divisions)) {
