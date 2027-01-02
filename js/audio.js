@@ -1,7 +1,7 @@
 // looping bgm — persistent across pages via sessionStorage
 (() => {
   const KEY = 'ase_audio_on';
-  const SRC = 'assets/audio/9th.mp3';
+  const SRC = 'assets/audio/9HL.mp3';
 
   let audio = document.getElementById('ase-bgm');
   if (!audio) {
